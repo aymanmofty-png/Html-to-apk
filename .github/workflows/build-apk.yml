@@ -4,6 +4,9 @@ on:
   workflow_dispatch:
   push:
     branches: [main, master]
+    paths-ignore:
+      - 'musaed-alghalaba/**'
+      - '.github/workflows/musaed.yml'
 
 jobs:
   build:

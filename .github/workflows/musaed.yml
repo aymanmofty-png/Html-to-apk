@@ -1,0 +1,74 @@
+name: Build Musaed Alghalaba (مساعد الغلابا)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+    paths:
+      - 'musaed-alghalaba/**'
+      - '.github/workflows/musaed.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Arabic font (Tajawal)
+        run: |
+          F=musaed-alghalaba/app/src/main/assets/ui/fonts
+          mkdir -p "$F"
+          for w in Regular Bold; do
+            curl -fsSL -o "$F/Tajawal-$w.ttf" "https://github.com/google/fonts/raw/main/ofl/tajawal/Tajawal-$w.ttf" || echo "font $w skipped"
+          done
+          ls -la "$F"
+
+      - name: Use fixed signing key (so updates keep app data)
+        run: |
+          mkdir -p ~/.android
+          cp keystore/debug.keystore ~/.android/debug.keystore
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.7
+
+      - name: Build APK
+        run: |
+          set -o pipefail
+          gradle -p musaed-alghalaba :app:assembleDebug --no-daemon 2>&1 | tee build.log
+
+      - name: Report build errors
+        if: failure()
+        run: |
+          grep -E "^e: |error:|What went wrong|AAPT|Could not resolve" -A4 build.log | head -60 > errs.txt || true
+          MSG=$(sed ':a;N;$!ba;s/%/%25/g;s/\r//g;s/\n/%0A/g' errs.txt)
+          echo "::error title=build-errors::$MSG"
+
+      - name: Rename APK
+        run: cp musaed-alghalaba/app/build/outputs/apk/debug/app-debug.apk musaed-alghalaba.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: musaed-alghalaba-apk
+          path: musaed-alghalaba.apk
+
+      - name: Publish download link (release)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: musaed-latest
+          name: مساعد الغلابا — آخر إصدار
+          body: "آخر نسخة من تطبيق مساعد الغلابا (بناء رقم ${{ github.run_number }})."
+          prerelease: true
+          files: musaed-alghalaba.apk

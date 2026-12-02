@@ -1,0 +1,10 @@
+<resources>
+    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@android:color/white</item>
+        <item name="android:statusBarColor">#0F8C7A</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+        <item name="android:colorPrimary">#0F8C7A</item>
+        <item name="android:colorPrimaryDark">#0A4F66</item>
+        <item name="android:colorAccent">#0F8C7A</item>
+    </style>
+</resources>

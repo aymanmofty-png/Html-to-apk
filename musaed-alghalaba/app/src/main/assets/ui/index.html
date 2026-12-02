@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>مساعد الغلابا</title>
+<style>
+@font-face{font-family:'Tajawal';font-weight:400;src:url(fonts/Tajawal-Regular.ttf)}
+@font-face{font-family:'Tajawal';font-weight:700;src:url(fonts/Tajawal-Bold.ttf)}
+:root{
+ --pri:#0F8C7A;--pri2:#0A4F66;--pri-soft:#E3F4F1;--gold:#F5B83D;--gold-soft:#FDF3DC;
+ --bg:#F3F6F6;--card:#FFFFFF;--ink:#14302F;--muted:#6B7F80;--line:#E1E8E8;
+ --ok:#16A34A;--warn:#D97706;--bad:#DC2626;--r:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Tajawal',system-ui,sans-serif;font-size:16px}
+body{padding-bottom:84px}
+button,input,textarea,select{font-family:inherit;font-size:16px;color:inherit}
+.hdr{background:linear-gradient(135deg,#14A38B,#0A4F66);color:#fff;padding:18px 18px 52px;border-radius:0 0 26px 26px;display:flex;align-items:center;gap:12px}
+.hdr svg{width:46px;height:46px;border-radius:13px;flex:none;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.hdr h1{margin:0;font-size:22px;font-weight:700}
+.hdr p{margin:2px 0 0;font-size:13px;opacity:.85}
+.wrap{padding:0 14px;margin-top:-38px}
+.card{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(10,79,102,.07)}
+.card h2{margin:0 0 12px;font-size:17px;display:flex;align-items:center;gap:8px}
+.card h2 .n{background:var(--pri-soft);color:var(--pri);border-radius:20px;padding:1px 10px;font-size:13px}
+.row{display:flex;gap:8px;align-items:center}
+.grow{flex:1;min-width:0}
+input[type=text],input[type=tel],input[type=email],textarea,.inp{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px;background:#FBFDFD;outline:none}
+input:focus,textarea:focus{border-color:var(--pri);background:#fff}
+.ltr{direction:ltr;text-align:left}
+.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:700;background:var(--pri-soft);color:var(--pri);cursor:pointer;white-space:nowrap}
+.btn.pri{background:linear-gradient(135deg,#14A38B,#0B6B70);color:#fff;box-shadow:0 6px 16px rgba(15,140,122,.3)}
+.btn.gold{background:var(--gold);color:#4A3500}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn.bad{background:#FDECEC;color:var(--bad)}
+.btn.big{width:100%;padding:16px;font-size:18px;border-radius:14px}
+.btn:active{transform:scale(.97)}
+.btn[disabled]{opacity:.45}
+.banner{display:none;background:var(--gold-soft);border:1.5px solid var(--gold);border-radius:14px;padding:12px;margin-bottom:12px;font-size:14px}
+.banner.show{display:block}
+.banner b{display:block;margin-bottom:6px}
+.people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pp{border:2px solid var(--line);border-radius:14px;padding:10px;display:flex;align-items:center;gap:10px;background:#fff;position:relative;cursor:pointer}
+.pp.on{border-color:var(--pri);background:var(--pri-soft)}
+.av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;flex:none;font-size:17px}
+.pp .t{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp .s{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp .ck{position:absolute;top:6px;left:6px;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);background:#fff}
+.pp.on .ck{background:var(--pri);border-color:var(--pri)}
+.pp.on .ck::after{content:'';position:absolute;left:5px;top:2px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.tag{display:inline-block;font-size:11px;border-radius:8px;padding:1px 6px;margin-top:2px}
+.tag.done{background:#DCFCE7;color:#166534}
+.tag.warn{background:#FEF3C7;color:#92400E}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sw:last-child{border-bottom:0}
+.sw small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.tg{position:relative;width:50px;height:30px;flex:none}
+.tg input{opacity:0;width:0;height:0}
+.tg span{position:absolute;inset:0;background:#CBD5D5;border-radius:30px;transition:.2s}
+.tg span::before{content:'';position:absolute;width:24px;height:24px;top:3px;right:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tg input:checked+span{background:var(--pri)}
+.tg input:checked+span::before{transform:translateX(-20px)}
+.list .it{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.list .it:last-child{border-bottom:0}
+.it .m{flex:1;min-width:0}
+.it .m b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.it .m small{color:var(--muted);font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic{border:0;background:var(--bg);width:38px;height:38px;border-radius:10px;font-size:17px;flex:none}
+.empty{text-align:center;color:var(--muted);padding:22px 8px;font-size:15px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:20;box-shadow:0 -4px 16px rgba(0,0,0,.05)}
+.nav button{flex:1;border:0;background:none;padding:6px 0;color:var(--muted);font-size:12.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px}
+.nav button svg{width:24px;height:24px}
+.nav button.on{color:var(--pri)}
+.nav button.on svg{background:var(--pri-soft);border-radius:12px;padding:2px 14px;width:52px;box-sizing:content-box;margin:-2px -14px}
+.page{display:none}
+.page.on{display:block}
+.sheet{position:fixed;inset:0;background:var(--bg);z-index:40;overflow:auto;display:none;padding-bottom:100px}
+.sheet.on{display:block}
+.sh-top{position:sticky;top:0;background:#fff;display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);z-index:2}
+.sh-top h3{margin:0;flex:1;font-size:18px}
+.fld{margin-bottom:12px}
+.fld label{display:block;font-size:14px;font-weight:700;margin-bottom:6px;color:#2B4A49}
+.fld .hint{font-size:12.5px;margin-top:4px;color:var(--muted)}
+.fld .hint.bad{color:var(--bad)}
+.fld .hint.ok{color:var(--ok)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:8px 14px;font-size:15px}
+.chip.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.sh-bot{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:12px 14px calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;border-top:1px solid var(--line);z-index:3}
+.cf{display:flex;gap:8px;margin-bottom:8px}
+.cf input{flex:1}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:#14302F;color:#fff;padding:10px 18px;border-radius:24px;font-size:14px;z-index:99;opacity:0;transition:.25s;pointer-events:none;max-width:90%;text-align:center}
+.toast.on{opacity:1}
+.search{margin-bottom:12px}
+.lock{position:fixed;inset:0;background:linear-gradient(135deg,#14A38B,#0A4F66);z-index:100;display:none;align-items:center;justify-content:center;flex-direction:column;color:#fff;gap:16px}
+.lock.on{display:flex}
+.small{font-size:13px;color:var(--muted)}
+.sec-t{font-size:13px;font-weight:700;color:var(--pri);margin:18px 2px 8px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="logo" viewBox="0 0 108 108">
+  <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14A38B"/><stop offset="1" stop-color="#0A4F66"/></linearGradient></defs>
+  <rect width="108" height="108" fill="url(#lg)"/>
+  <g transform="translate(54 54) scale(1.3) translate(-54 -54)">
+  <path d="M41,31 h30 a5,5 0 0 1 5,5 v40 a5,5 0 0 1 -5,5 h-30 a5,5 0 0 1 -5,-5 v-40 a5,5 0 0 1 5,-5 z" fill="#fff"/>
+  <path d="M49,27 h14 a3,3 0 0 1 3,3 v4 a2,2 0 0 1 -2,2 h-16 a2,2 0 0 1 -2,-2 v-4 a3,3 0 0 1 3,-3 z" fill="#F5B83D"/>
+  <path d="M64,44.5 l2,2 l3.5,-4" stroke="#14A38B" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M43,44 h17" stroke="#0A4F66" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+  <path d="M64,54.5 l2,2 l3.5,-4" stroke="#14A38B" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M43,54 h17" stroke="#0A4F66" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+  <path d="M52,64 h8" stroke="#0A4F66" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+  <path d="M41,80 C41,80 27,71.5 27,62.5 C27,57.8 30.6,55 34.2,55 C37.2,55 39.6,56.8 41,59.2 C42.4,56.8 44.8,55 47.8,55 C51.4,55 55,57.8 55,62.5 C55,71.5 41,80 41,80 Z" fill="#F5B83D" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M35.8,64.5 l3.6,3.6 l6.6,-6.8" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+ </symbol>
+</svg>
+
+<header class="hdr">
+ <svg><use href="#logo"/></svg>
+ <div><h1>مساعد الغلابا</h1><p id="sub">تعبئة نماذج المساعدات بسرعة</p></div>
+</header>
+
+<main class="wrap">
+
+<!-- ======= التسجيل ======= -->
+<section class="page on" id="p-home">
+ <div class="banner" id="clipBanner">
+  <b>📋 وجدتُ رابط نموذج منسوخًا</b>
+  <div class="small ltr" id="clipUrl" style="word-break:break-all;margin-bottom:8px"></div>
+  <div class="row"><button class="btn gold grow" onclick="useClip()">استخدمه</button><button class="btn ghost" onclick="hideClip()">تجاهل</button></div>
+ </div>
+
+ <div class="card">
+  <h2>🔗 رابط النموذج</h2>
+  <div class="row">
+   <input type="text" id="url" class="ltr grow" placeholder="https://forms.gle/..." oninput="onUrl()">
+   <button class="btn" onclick="pasteUrl()">لصق</button>
+  </div>
+  <div class="small" id="urlInfo" style="margin-top:6px"></div>
+ </div>
+
+ <div class="card">
+  <h2>👥 من تريد أن تسجّل؟ <span class="n" id="selN">0</span>
+   <span style="flex:1"></span><button class="btn ghost" style="padding:6px 12px;font-size:14px" onclick="toggleAll()" id="allBtn">الكل</button></h2>
+  <div class="people" id="pick"></div>
+ </div>
+
+ <div class="card">
+  <h2>⚡ خيارات السرعة</h2>
+  <div class="sw"><div>إرسال تلقائي<small>يُرسل النموذج فور اكتمال كل الأسئلة المطلوبة</small></div><label class="tg"><input type="checkbox" id="o-autoSubmit" onchange="setOpt(this)"><span></span></label></div>
+  <div class="sw"><div>الانتقال للصفحة التالية تلقائيًا<small>للنماذج التي فيها أكثر من صفحة</small></div><label class="tg"><input type="checkbox" id="o-autoNext" onchange="setOpt(this)"><span></span></label></div>
+  <div class="sw"><div>إعادة المحاولة إذا كان مغلقًا<small>يعيد فتح النموذج كل 3 ثوانٍ حتى يُفتح</small></div><label class="tg"><input type="checkbox" id="o-retry" onchange="setOpt(this)"><span></span></label></div>
+  <div class="sw"><div>فتح فوري عند المشاركة<small>عند مشاركة رابط من واتساب يُفتح مباشرة لآخر مجموعة اخترتها</small></div><label class="tg"><input type="checkbox" id="o-instant" onchange="setOpt(this)"><span></span></label></div>
+ </div>
+
+ <button class="btn pri big" id="goBtn" onclick="go()">افتح وعبّئ</button>
+ <div style="height:14px"></div>
+
+ <div class="card">
+  <h2>🗂️ النماذج السابقة</h2>
+  <div class="list" id="formsList"></div>
+ </div>
+</section>
+
+<!-- ======= الأشخاص ======= -->
+<section class="page" id="p-people">
+ <div class="card">
+  <input type="text" class="search" id="q" placeholder="🔎 بحث بالاسم أو الهوية" oninput="renderPeople()">
+  <button class="btn pri big" onclick="editPerson()">＋ إضافة شخص</button>
+ </div>
+ <div class="card"><div class="list" id="peopleList"></div></div>
+</section>
+
+<!-- ======= السجل ======= -->
+<section class="page" id="p-log">
+ <div class="card">
+  <h2>📜 سجل التسجيلات</h2>
+  <select class="inp" id="logFilter" onchange="renderLog()"></select>
+  <div class="list" id="logList" style="margin-top:8px"></div>
+ </div>
+ <button class="btn bad big" onclick="clearLog()">مسح السجل</button>
+</section>
+
+<!-- ======= الإعدادات ======= -->
+<section class="page" id="p-set">
+ <div class="card">
+  <h2>🔐 حسابات جوجل</h2>
+  <p class="small" style="margin-top:0">سجّل الدخول هنا مرة واحدة لكل إيميل من إيميلات الأشخاص (حتى 10 حسابات). بعدها يفتح التطبيق النموذج لكل شخص بحسابه تلقائيًا.</p>
+  <button class="btn pri big" onclick="App.addAccount()">＋ إضافة / إدارة حساب جوجل</button>
+  <div class="list" id="accList" style="margin-top:8px"></div>
+ </div>
+ <div class="card">
+  <h2>🛡️ الحماية والنسخ</h2>
+  <div class="sw"><div>قفل التطبيق بالبصمة<small>يطلب البصمة أو رمز الهاتف عند الفتح</small></div><label class="tg"><input type="checkbox" id="o-lock" onchange="setLock(this)"><span></span></label></div>
+  <div class="row" style="margin-top:10px"><button class="btn grow" onclick="App.exportData()">⬆️ تصدير البيانات</button><button class="btn grow" onclick="App.importData()">⬇️ استيراد</button></div>
+  <p class="small">ملف التصدير غير مشفّر، احفظه في مكان آمن.</p>
+ </div>
+ <div class="card">
+  <h2>🧠 أسئلة علّمتها للتطبيق</h2>
+  <div class="list" id="learnList"></div>
+ </div>
+ <p class="small" style="text-align:center">مساعد الغلابا — تصميم ZM<br><span id="ver"></span></p>
+</section>
+</main>
+
+<!-- ======= تحرير شخص ======= -->
+<div class="sheet" id="sheet">
+ <div class="sh-top"><button class="ic" onclick="closeSheet()">✕</button><h3 id="shT">شخص جديد</h3></div>
+ <div style="padding:14px">
+  <div class="sec-t">البيانات الأساسية</div>
+  <div class="card">
+   <div class="fld"><label>اسم مختصر للتمييز</label><input type="text" id="f-label" placeholder="مثال: أبي، أخي محمد"></div>
+   <div class="fld"><label>الاسم الرباعي</label><input type="text" id="f-name"></div>
+   <div class="fld"><label>رقم الهوية</label><input type="tel" id="f-id" class="ltr" maxlength="12" oninput="chkId('f-id','h-id')"><div class="hint" id="h-id"></div></div>
+   <div class="fld"><label>رقم الجوال</label><input type="tel" id="f-phone" class="ltr" oninput="chkPhone('f-phone','h-phone')"><div class="hint" id="h-phone"></div></div>
+   <div class="fld"><label>رقم تواصل بديل</label><input type="tel" id="f-altPhone" class="ltr"></div>
+   <div class="fld"><label>الإيميل (حساب جوجل لهذا الشخص)</label><input type="email" id="f-email" class="ltr" placeholder="name@gmail.com"><div class="hint">يُستخدم لفتح النموذج بحسابه وتعبئة خانة البريد</div></div>
+   <div class="fld"><label>تاريخ الميلاد</label><input type="tel" id="f-birth" class="ltr" placeholder="28/11/1995"></div>
+  </div>
+  <div class="sec-t">الأسرة</div>
+  <div class="card">
+   <div class="fld"><label>الحالة الاجتماعية</label><div class="chips" data-f="marital"><span class="chip">أعزب</span><span class="chip">متزوج</span><span class="chip">مطلق</span><span class="chip">أرمل</span></div></div>
+   <div class="fld"><label>اسم الزوج الرباعي</label><input type="text" id="f-husbandName"></div>
+   <div class="fld"><label>رقم هوية الزوج</label><input type="tel" id="f-husbandId" class="ltr" oninput="chkId('f-husbandId','h-hid')"><div class="hint" id="h-hid"></div></div>
+   <div class="fld"><label>اسم الزوجة الرباعي</label><input type="text" id="f-wifeName"></div>
+   <div class="fld"><label>رقم هوية الزوجة</label><input type="tel" id="f-wifeId" class="ltr" oninput="chkId('f-wifeId','h-wid')"><div class="hint" id="h-wid"></div></div>
+   <div class="fld"><label>تاريخ ميلاد الزوج / الزوجة</label><input type="tel" id="f-spouseBirth" class="ltr" placeholder="01/01/1990"></div>
+   <div class="fld"><label>عدد الأفراد</label><input type="tel" id="f-familyCount" class="ltr" placeholder="5"></div>
+  </div>
+  <div class="sec-t">السكن والاستلام</div>
+  <div class="card">
+   <div class="fld"><label>مكان السكن / التواجد</label><input type="text" id="f-residence" placeholder="غزة، الزوايدة، الوسطى، خانيونس"></div>
+   <div class="fld"><label>هل سبق أن استلمت؟</label><div class="chips" data-f="received"><span class="chip">نعم</span><span class="chip">لا</span></div></div>
+   <div class="fld"><label>المقاس</label><div class="chips" data-f="clothingSize"><span class="chip">M</span><span class="chip">L</span><span class="chip">XL</span><span class="chip">XXL</span><span class="chip">XXXL</span></div></div>
+  </div>
+  <div class="sec-t">حقول إضافية</div>
+  <div class="card">
+   <p class="small" style="margin-top:0">لأي سؤال آخر: اكتب كلمة من السؤال (مثل: رقم الكابونة) والإجابة.</p>
+   <div id="cfs"></div>
+   <button class="btn ghost" onclick="addCf()">＋ حقل إضافي</button>
+  </div>
+ </div>
+ <div class="sh-bot">
+  <button class="btn pri grow" onclick="savePerson()">حفظ</button>
+  <button class="btn" id="dupBtn" onclick="dupPerson()">نسخ</button>
+  <button class="btn bad" id="delBtn" onclick="delPerson()">حذف</button>
+ </div>
+</div>
+
+<nav class="nav">
+ <button class="on" data-p="home" onclick="tab(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>التسجيل</button>
+ <button data-p="people" onclick="tab(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>الأشخاص</button>
+ <button data-p="log" onclick="tab(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>السجل</button>
+ <button data-p="set" onclick="tab(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>الإعدادات</button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- جسر التطبيق (مع بديل للمعاينة في المتصفح) ---------- */
+if(!window.App){window.App={load:function(){return localStorage.getItem('d')||''},save:function(s){localStorage.setItem('d',s)},openForms:function(u,ids){alert('openForms '+u+' '+ids)},addAccount:function(){alert('accounts')},exportData:function(){},importData:function(){},clipboard:function(){return ''},pendingUrl:function(){return ''},log:function(){return localStorage.getItem('log')||'[]'},clearLog:function(){localStorage.removeItem('log')},toast:function(s){},setLock:function(b){return 'ok'},version:function(){return 'معاينة'}};}
+
+var D;var editing=null;var sel=new Set();var lastClip='';
+var COLORS=['#0F8C7A','#2563EB','#D97706','#9333EA','#DB2777','#0891B2','#65A30D','#DC2626'];
+var FIELDS=[['name','الاسم الرباعي'],['id','رقم الهوية'],['phone','رقم الجوال'],['altPhone','رقم بديل'],['email','الإيميل'],['birth','تاريخ الميلاد'],['marital','الحالة الاجتماعية'],['husbandName','اسم الزوج'],['husbandId','هوية الزوج'],['wifeName','اسم الزوجة'],['wifeId','هوية الزوجة'],['spouseBirth','ميلاد الزوج/ة'],['familyCount','عدد الأفراد'],['residence','مكان السكن'],['received','هل سبق الاستلام'],['clothingSize','المقاس']];
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function $(id){return document.getElementById(id)}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},2200)}
+function uid(){return 'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function digits(s){return String(s||'').replace(/[٠-٩]/g,function(d){return String.fromCharCode(d.charCodeAt(0)-1584)}).replace(/[۰-۹]/g,function(d){return String.fromCharCode(d.charCodeAt(0)-1728)}).replace(/\D/g,'')}
+
+function load(){
+ var s=App.load();try{D=s?JSON.parse(s):null}catch(e){D=null}
+ if(!D)D={};D.profiles=D.profiles||[];D.settings=D.settings||{};D.forms=D.forms||[];D.learned=D.learned||{};
+ var st=D.settings;if(st.autoSubmit==null)st.autoSubmit=false;if(st.autoNext==null)st.autoNext=true;if(st.retry==null)st.retry=true;if(st.instant==null)st.instant=false;st.lastSelected=st.lastSelected||[];
+}
+function save(){App.save(JSON.stringify(D))}
+
+/* ---------- التنقل ---------- */
+function tab(b){document.querySelectorAll('.nav button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('.page').forEach(function(p){p.classList.toggle('on',p.id==='p-'+b.dataset.p)});window.scrollTo(0,0);if(b.dataset.p==='log')renderLog();if(b.dataset.p==='set')renderSet();if(b.dataset.p==='people')renderPeople()}
+
+/* ---------- الروابط ---------- */
+function extractUrl(t){var m=String(t||'').match(/https?:\/\/[^\s"'<>]+/);return m?m[0].replace(/[).,،]+$/,''):''}
+function isForm(u){return /(forms\.gle|docs\.google\.com\/forms|forms\.office\.com|goo\.gl\/forms)/i.test(u||'')}
+function formKey(u){var m=String(u).match(/\/forms\/d\/(?:e\/)?([\w-]{10,})/);if(m)return m[1];m=String(u).match(/forms\.gle\/([\w-]+)/);return m?'gle:'+m[1]:String(u).split('?')[0]}
+function onUrl(){var u=$('url').value.trim();$('urlInfo').textContent=!u?'':(isForm(u)?'✅ رابط نموذج جوجل':'⚠️ لا يبدو رابط نموذج جوجل، سيُفتح كما هو');renderPick()}
+function pasteUrl(){var c=extractUrl(App.clipboard());if(c){$('url').value=c;onUrl();toast('تم اللصق')}else toast('لا يوجد رابط في الحافظة')}
+function checkClip(){var c=extractUrl(App.clipboard());if(c&&isForm(c)&&c!==lastClip&&c!==$('url').value.trim()){lastClip=c;$('clipUrl').textContent=c;$('clipBanner').classList.add('show')}}
+function useClip(){$('url').value=$('clipUrl').textContent;hideClip();onUrl();window.scrollTo(0,0)}
+function hideClip(){$('clipBanner').classList.remove('show')}
+window.onSharedUrl=function(u){if(!u)return;$('url').value=u;onUrl();tab(document.querySelector('[data-p=home]'));toast('تم استلام الرابط')};
+window.onResume=function(){checkClip()};
+window.onDataChanged=function(){load();renderAll()};
+window.onImported=function(){load();renderAll();toast('تم الاستيراد')};
+
+/* ---------- الاختيار والفتح ---------- */
+function logArr(){try{return JSON.parse(App.log()||'[]')}catch(e){return []}}
+function doneFor(fk){var s={};logArr().forEach(function(e){if(e.formKey===fk&&e.state==='done')s[e.pid]=1});return s}
+function avatar(p,i){var n=(p.label||p.name||'؟').trim();return '<div class="av" style="background:'+COLORS[i%COLORS.length]+'">'+esc(n.charAt(0))+'</div>'}
+function renderPick(){
+ var u=$('url').value.trim();var dn=u?doneFor(formKey(u)):{};var h='';
+ if(!D.profiles.length)h='<div class="empty" style="grid-column:1/-1">لا يوجد أشخاص بعد.<br><button class="btn" style="margin-top:10px" onclick="tab(document.querySelector(\'[data-p=people]\'));editPerson()">＋ أضف أول شخص</button></div>';
+ D.profiles.forEach(function(p,i){var on=sel.has(p.pid);var tags='';if(dn[p.pid])tags+='<span class="tag done">سُجّل سابقًا ✓</span> ';if(!p.email)tags+='<span class="tag warn">بلا إيميل</span>';
+  h+='<div class="pp'+(on?' on':'')+'" onclick="tgl(\''+p.pid+'\')"><span class="ck"></span>'+avatar(p,i)+'<div style="min-width:0"><div class="t">'+esc(p.label||p.name||'بدون اسم')+'</div><div class="s">'+esc(p.email||p.name||'')+'</div>'+tags+'</div></div>'});
+ $('pick').innerHTML=h;$('selN').textContent=sel.size;
+ $('goBtn').textContent=sel.size?('افتح وعبّئ لـ '+sel.size+(sel.size===1?' شخص':' أشخاص')):'اختر الأشخاص أولًا';
+ $('goBtn').disabled=!sel.size||!u;
+}
+function tgl(id){sel.has(id)?sel.delete(id):sel.add(id);renderPick()}
+function toggleAll(){if(sel.size===D.profiles.length)sel.clear();else D.profiles.forEach(function(p){sel.add(p.pid)});renderPick()}
+function setOpt(el){D.settings[el.id.slice(2)]=el.checked;save()}
+function go(){
+ var u=$('url').value.trim();if(!u||!sel.size)return;
+ var ids=D.profiles.filter(function(p){return sel.has(p.pid)}).map(function(p){return p.pid});
+ var dn=doneFor(formKey(u));var already=ids.filter(function(id){return dn[id]});
+ if(already.length&&!confirm('بعض المختارين سُجّلوا في هذا النموذج من قبل. هل تريد المتابعة؟'))return;
+ D.settings.lastSelected=ids;
+ var fk=formKey(u);D.forms=D.forms.filter(function(f){return f.key!==fk});D.forms.unshift({key:fk,url:u,title:'',ts:Date.now()});D.forms=D.forms.slice(0,30);
+ save();renderForms();App.openForms(u,JSON.stringify(ids));
+}
+function renderForms(){
+ var h='';D.forms.forEach(function(f,i){var d=new Date(f.ts);h+='<div class="it"><div class="m" onclick="useForm('+i+')"><b>'+esc(f.title||'نموذج')+'</b><small class="ltr">'+esc(f.url)+'</small><small>'+d.toLocaleDateString('ar')+' '+d.toLocaleTimeString('ar',{hour:'2-digit',minute:'2-digit'})+'</small></div><button class="ic" onclick="useForm('+i+')">↩</button><button class="ic" onclick="delForm('+i+')">🗑</button></div>'});
+ $('formsList').innerHTML=h||'<div class="empty">ستظهر هنا النماذج التي تفتحها</div>';
+}
+function useForm(i){$('url').value=D.forms[i].url;onUrl();window.scrollTo(0,0)}
+function delForm(i){D.forms.splice(i,1);save();renderForms()}
+
+/* ---------- الأشخاص ---------- */
+function luhnId(id){if(!/^\d{9}$/.test(id))return false;var s=0;for(var i=0;i<9;i++){var n=+id[i]*((i%2)+1);s+=n>9?n-9:n}return s%10===0}
+function chkId(f,h){var v=digits($(f).value),el=$(h);if(!v){el.textContent='';el.className='hint';return}if(v.length!==9){el.textContent='رقم الهوية 9 أرقام ('+v.length+' الآن)';el.className='hint bad'}else if(!luhnId(v)){el.textContent='⚠️ رقم الهوية يبدو غير صحيح، تأكد منه';el.className='hint bad'}else{el.textContent='✓ رقم هوية صحيح';el.className='hint ok'}}
+function chkPhone(f,h){var v=digits($(f).value),el=$(h);if(!v){el.textContent='';return}if(/^05\d{8}$/.test(v)){el.textContent='✓';el.className='hint ok'}else{el.textContent='الجوال عادة 10 أرقام يبدأ بـ 05';el.className='hint bad'}}
+function renderPeople(){
+ var q=($('q').value||'').trim();var h='';
+ D.profiles.forEach(function(p,i){var hay=(p.label+' '+p.name+' '+p.id+' '+p.email);if(q&&hay.indexOf(q)===-1)return;
+  var warn=(p.id&&!luhnId(digits(p.id)))?' <span class="tag warn">تحقق من الهوية</span>':'';
+  h+='<div class="it">'+avatar(p,i)+'<div class="m" onclick="editPerson(\''+p.pid+'\')"><b>'+esc(p.label||p.name||'بدون اسم')+warn+'</b><small>'+esc(p.name||'')+'</small><small class="ltr" style="text-align:right">'+esc(p.id||'')+(p.email?' · '+esc(p.email):'')+'</small></div><button class="ic" onclick="moveP('+i+',-1)">▲</button><button class="ic" onclick="editPerson(\''+p.pid+'\')">✎</button></div>'});
+ $('peopleList').innerHTML=h||'<div class="empty">'+(q?'لا نتائج':'أضف الأشخاص الذين تسجّل لهم، وبياناتهم تبقى على هاتفك فقط')+'</div>';
+}
+function moveP(i,d){var j=i+d;if(j<0)return;var a=D.profiles;var t=a[i];a[i]=a[j];a[j]=t;save();renderPeople();renderPick()}
+var TXT=['label','name','id','phone','altPhone','email','birth','husbandName','husbandId','wifeName','wifeId','spouseBirth','familyCount','residence'];
+function editPerson(pid){
+ var p=pid?D.profiles.find(function(x){return x.pid===pid}):null;editing=p?p.pid:null;var o=p||{};
+ $('shT').textContent=p?('تعديل: '+(p.label||p.name)):'شخص جديد';
+ TXT.forEach(function(k){$('f-'+k).value=o[k]||''});
+ document.querySelectorAll('.chips[data-f]').forEach(function(c){var v=o[c.dataset.f]||'';c.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x.textContent===v)})});
+ $('cfs').innerHTML='';(o.custom||[]).forEach(function(c){addCf(c.label,c.value)});
+ $('delBtn').style.display=p?'':'none';$('dupBtn').style.display=p?'':'none';
+ chkId('f-id','h-id');chkId('f-husbandId','h-hid');chkId('f-wifeId','h-wid');chkPhone('f-phone','h-phone');
+ $('sheet').classList.add('on');$('sheet').scrollTop=0;
+}
+document.addEventListener('click',function(e){var c=e.target.closest('.chips[data-f] .chip');if(!c)return;var on=c.classList.contains('on');c.parentNode.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});if(!on)c.classList.add('on')});
+function addCf(l,v){var d=document.createElement('div');d.className='cf';d.innerHTML='<input type="text" placeholder="كلمة من السؤال" value="'+esc(l||'')+'"><input type="text" placeholder="الإجابة" value="'+esc(v||'')+'"><button class="ic" onclick="this.parentNode.remove()">✕</button>';$('cfs').appendChild(d)}
+function collect(){var o={};TXT.forEach(function(k){o[k]=$('f-'+k).value.trim()});['id','husbandId','wifeId','phone','altPhone','familyCount'].forEach(function(k){o[k]=digits(o[k])});
+ document.querySelectorAll('.chips[data-f]').forEach(function(c){var on=c.querySelector('.chip.on');o[c.dataset.f]=on?on.textContent:''});
+ o.custom=Array.from($('cfs').children).map(function(r){var i=r.querySelectorAll('input');return {label:i[0].value.trim(),value:i[1].value.trim()}}).filter(function(c){return c.label});return o}
+function savePerson(){var o=collect();if(!o.label&&!o.name){toast('اكتب الاسم أولًا');return}
+ if(editing){var p=D.profiles.find(function(x){return x.pid===editing});Object.assign(p,o)}else{o.pid=uid();D.profiles.push(o);sel.add(o.pid)}
+ save();closeSheet();renderAll();toast('تم الحفظ')}
+function dupPerson(){var o=collect();o.pid=uid();o.label=(o.label||o.name)+' (نسخة)';D.profiles.push(o);save();closeSheet();renderAll();editPerson(o.pid);toast('تم إنشاء نسخة')}
+function delPerson(){if(!editing||!confirm('حذف هذا الشخص نهائيًا؟'))return;D.profiles=D.profiles.filter(function(x){return x.pid!==editing});sel.delete(editing);save();closeSheet();renderAll()}
+function closeSheet(){$('sheet').classList.remove('on')}
+
+/* ---------- السجل ---------- */
+var ST={done:'✅ أُرسل',form:'📝 فُتح ولم يُرسل',closed:'⛔ مغلق',already:'↩️ سجّل من قبل',signin:'🔑 يحتاج تسجيل دخول'};
+function renderLog(){
+ var f=$('logFilter');var cur=f.value;f.innerHTML='<option value="">كل الأشخاص</option>'+D.profiles.map(function(p){return '<option value="'+p.pid+'">'+esc(p.label||p.name)+'</option>'}).join('');f.value=cur;
+ var L=logArr().filter(function(e){return !f.value||e.pid===f.value});var h='';
+ L.slice().reverse().forEach(function(e){var p=D.profiles.find(function(x){return x.pid===e.pid});var d=new Date(e.ts);
+  h+='<div class="it"><div class="m"><b>'+esc(p?(p.label||p.name):(e.label||'محذوف'))+' — '+(ST[e.state]||e.state)+'</b><small>'+esc(e.title||e.formKey)+'</small><small>'+d.toLocaleDateString('ar')+' '+d.toLocaleTimeString('ar',{hour:'2-digit',minute:'2-digit'})+'</small></div></div>'});
+ $('logList').innerHTML=h||'<div class="empty">لا يوجد تسجيلات بعد</div>';
+}
+function clearLog(){if(confirm('مسح السجل كاملًا؟')){App.clearLog();renderLog();renderPick()}}
+
+/* ---------- الإعدادات ---------- */
+function renderSet(){
+ var h='';var em={};D.profiles.forEach(function(p){if(p.email)em[p.email.toLowerCase()]=(em[p.email.toLowerCase()]||[]).concat(p.label||p.name)});
+ Object.keys(em).forEach(function(e){h+='<div class="it"><div class="m"><b class="ltr" style="text-align:right">'+esc(e)+'</b><small>'+esc(em[e].join('، '))+'</small></div></div>'});
+ $('accList').innerHTML=h?'<div class="small" style="margin:8px 0 0">الإيميلات المطلوب تسجيل دخولها:</div>'+h:'';
+ var F={};FIELDS.forEach(function(x){F[x[0]]=x[1]});var lh='';
+ Object.keys(D.learned).forEach(function(k){var v=D.learned[k];var n=v==='skip'?'تجاهل':(v.indexOf('custom:')===0?v.slice(7):(F[v]||v));lh+='<div class="it"><div class="m"><b>'+esc(k)+'</b><small>← '+esc(n)+'</small></div><button class="ic" onclick="delLearn(\''+encodeURIComponent(k)+'\')">🗑</button></div>'});
+ $('learnList').innerHTML=lh||'<div class="empty">عندما لا يفهم التطبيق سؤالًا، علّمه من زر «غير المعبأة» داخل النموذج، وسيتذكّره دائمًا.</div>';
+ $('o-lock').checked=!!D.settings.lock;$('ver').textContent=App.version();
+}
+function delLearn(k){delete D.learned[decodeURIComponent(k)];save();renderSet()}
+function setLock(el){var r=App.setLock(el.checked);if(r!=='ok'){el.checked=false;toast('البصمة أو قفل الشاشة غير مفعّل في الهاتف');return}D.settings.lock=el.checked;save();toast(el.checked?'تم تفعيل القفل':'تم إلغاء القفل')}
+
+function renderAll(){['autoSubmit','autoNext','retry','instant'].forEach(function(k){$('o-'+k).checked=!!D.settings[k]});renderPick();renderPeople();renderForms()}
+
+load();
+if(D.settings.lastSelected)D.settings.lastSelected.forEach(function(id){if(D.profiles.some(function(p){return p.pid===id}))sel.add(id)});
+if(!sel.size&&D.profiles.length===1)sel.add(D.profiles[0].pid);
+renderAll();
+var pu=App.pendingUrl();if(pu)window.onSharedUrl(pu);else checkClip();
+</script>
+</body>
+</html>
